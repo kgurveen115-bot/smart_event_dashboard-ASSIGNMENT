@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smart Event Dashboard</title>
+
+<style>
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #eef2f7;
+}
+
+/* BIG MAIN CONTAINER */
+.main-container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 30px;
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+}
+
+/* Title */
+h1 {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+/* FLEX LAYOUT FOR TWO CONTAINERS */
+.content {
+    display: flex;
+    gap: 30px;
+    flex-wrap: wrap;
+}
+
+/* LEFT CONTAINER (FORM) */
+.form-container {
+    flex: 1;
+    min-width: 300px;
+    background: #f8f9fc;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 5px 10px rgba(0,0,0,0.05);
+}
+
+/* RIGHT CONTAINER (EVENT LIST) */
+.event-container {
+    flex: 2;
+    min-width: 300px;
+    background: #f8f9fc;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 5px 10px rgba(0,0,0,0.05);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+/* Inputs */
+input {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 15px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+}
+
+/* Buttons */
+button {
+    padding: 8px 12px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+#addEvent {
+    background: #28a745;
+    color: white;
+    width: 100%;
+}
+
+/* Event Card */
+.event-card {
+    background: white;
+    padding: 15px;
+    width: 220px;
+    border-radius: 8px;
+    box-shadow: 0 5px 12px rgba(0,0,0,0.1);
+    transition: 0.3s;
+}
+
+.event-card:hover {
+    transform: scale(1.05);
+}
+
+.completed {
+    background: #d4edda;
+    text-decoration: line-through;
+}
+
+.completeBtn {
+    background: #007bff;
+    color: white;
+    margin-top: 10px;
+}
+
+.deleteBtn {
+    background: #dc3545;
+    color: white;
+    margin-top: 5px;
+}
+
+</style>
+</head>
+<body>
+
+<div class="main-container">
+
+    <h1>Smart Event Dashboard</h1>
+
+    <div class="content">
+
+        <!-- LEFT CONTAINER -->
+        <div class="form-container">
+            <h3>Add New Event</h3>
+            <input type="text" id="eventName" placeholder="Enter Event Name">
+            <input type="date" id="eventDate">
+            <button id="addEvent">Add Event</button>
+        </div>
+
+        <!-- RIGHT CONTAINER -->
+        <div class="event-container" id="eventContainer">
+            <!-- Dynamic cards appear here -->
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+const addBtn = document.getElementById("addEvent");
+const container = document.getElementById("eventContainer");
+
+addBtn.addEventListener("click", function() {
+
+    const nameInput = document.getElementById("eventName");
+    const dateInput = document.getElementById("eventDate");
+
+    const name = nameInput.value.trim();
+    const date = dateInput.value;
+
+    if(name === "" || date === "") {
+        alert("Please fill all fields!");
+        return;
+    }
+
+    const card = document.createElement("div");
+    card.classList.add("event-card");
+
+    card.innerHTML = `
+        <h4>${name}</h4>
+        <p>${date}</p>
+        <button class="completeBtn">Complete</button>
+        <button class="deleteBtn">Delete</button>
+    `;
+
+    container.appendChild(card);
+
+    nameInput.value = "";
+    dateInput.value = "";
+});
+
+/* EVENT DELEGATION */
+container.addEventListener("click", function(e){
+
+    if(e.target.classList.contains("deleteBtn")){
+        e.target.parentElement.remove();
+    }
+
+    if(e.target.classList.contains("completeBtn")){
+        e.target.parentElement.classList.toggle("completed");
+    }
+
+});
+
+</script>
+
+</body>
+</html>
